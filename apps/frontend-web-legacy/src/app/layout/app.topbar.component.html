@@ -1,0 +1,61 @@
+<div class="layout-topbar">
+    <!--left side-->
+    <a class="layout-topbar-logo" routerLink="">
+        <img src="../../assets/layout/images/{{layoutService.config().colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="logo">
+        <!--{{layoutService.config().colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}-->
+    </a>
+
+    <button #menubutton class="p-link layout-menu-button layout-topbar-button" (click)="layoutService.onMenuToggle()">
+        <i class="pi pi-bars"></i>
+    </button>
+
+    <button #topbarmenubutton class="p-link layout-topbar-menu-button layout-topbar-button" (click)="layoutService.showProfileSidebar()">
+        <i class="pi pi-ellipsis-v"></i>
+    </button>
+<!--right side-->
+    <div #topbarmenu class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
+        <a class="p-link layout-topbar-button">
+            <i class="pi pi-calendar"></i>
+            <span>Calendar</span>
+        </a>
+        <button class="p-link layout-topbar-button">
+            <i class="pi pi-user"></i>
+            <span>Profile</span>
+        </button>
+        <button class="p-link layout-topbar-button">
+            <i class="pi pi-id-card"></i>
+            <span>Cart</span>
+        </button>
+        <button class="p-link layout-topbar-button" [routerLink]="'/documentation'">
+            <i class="pi pi-envelope"></i>
+            <span>messages</span>
+        </button>
+        <button class="p-link layout-topbar-button" (click)="visibleSidebar2 = true">
+            <i class="pi pi-pencil"></i>
+            <span>note</span>
+        </button>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12 lg:col-6">
+        <p-sidebar [(visible)]="visibleSidebar2" position="right" [baseZIndex]="10000">
+            <h3 style="font-weight:normal">note</h3>
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value1"
+                />
+                <label for="inputtext">ajoutez votre note</label>
+                <p-button icon="pi pi-check" (click)="addNote(value1)"></p-button>
+            </span>
+            <hr>
+            <p-scrollPanel [style]="{ width: '100%', height: '450px' }" styleClass="custombar1">
+                <p *ngFor="let item of stringTab">
+                    {{ item }}
+                </p>
+            </p-scrollPanel>
+        </p-sidebar>
+    </div>
+</div>

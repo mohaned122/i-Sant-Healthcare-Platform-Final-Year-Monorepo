@@ -1,0 +1,48 @@
+{
+  "name": "i-sante-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "i-Sante Healthcare Platform - PFE Project",
+  "workspaces": [
+    "apps/*",
+    "services/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "install:frontend": "npm install --workspaces --if-present",
+    "build:all": "npm run build --workspaces --if-present",
+    "build:frontend": "npm run build --workspace=apps/frontend-web",
+    "build:mobile-v3": "npm run build --workspace=apps/mobile-v3",
+    "start:frontend": "npm run start --workspace=apps/frontend-web",
+    "start:mobile-v3": "npm run start --workspace=apps/mobile-v3",
+    "test:all": "npm run test --workspaces --if-present",
+    "test:frontend": "npm run test --workspace=apps/frontend-web",
+    "lint:all": "npm run lint --workspaces --if-present",
+    "lint:frontend": "npm run lint --workspace=apps/frontend-web",
+    "docker:build": "cd infrastructure/docker && docker-compose build",
+    "docker:up": "cd infrastructure/docker && docker-compose up -d",
+    "docker:down": "cd infrastructure/docker && docker-compose down",
+    "docker:logs": "cd infrastructure/docker && docker-compose logs -f",
+    "docker:ps": "cd infrastructure/docker && docker-compose ps",
+    "backend:build": "cd services/backend-core && ./mvnw clean package -DskipTests && cd ../photo-service && ./mvnw clean package -DskipTests",
+    "backend:run": "cd services/backend-core && ./mvnw spring-boot:run",
+    "photo:run": "cd services/photo-service && ./mvnw spring-boot:run",
+    "db:init": "cd infrastructure/docker && docker-compose exec mysql mysql -u root -p < init-scripts/init.sql",
+    "clean:all": "npm run clean --workspaces --if-present && cd services/backend-core && ./mvnw clean && cd ../photo-service && ./mvnw clean",
+    "format:all": "npm run format --workspaces --if-present",
+    "ci:install": "npm ci",
+    "ci:build": "npm run build:all",
+    "ci:test": "npm run test:all",
+    "ci:lint": "npm run lint:all"
+  },
+  "devDependencies": {
+    "@angular/cli": "^17.0.0",
+    "@ionic/cli": "^7.0.0",
+    "typescript": "~5.2.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.0.0"
+}

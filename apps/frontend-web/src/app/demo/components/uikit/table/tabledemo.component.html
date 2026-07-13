@@ -1,0 +1,49 @@
+<div class="grid">
+    <div class="col-12">
+		<div class="card">
+			<h5>les rendez-prochaine</h5>
+			<p-table [value]="rendez_vous" rowGroupMode="subheader" groupRowsBy="representative.name" sortField="representative.name" sortMode="single"  responsiveLayout="scroll" [scrollable]="true" scrollHeight="400px">
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Code</th>
+						<th *ngIf="localStorage.getItem('role') == 'PATIENT'">Medecin</th>
+                        <th *ngIf="localStorage.getItem('role') == 'DOCTOR'">Patient</th>
+						<th *ngIf="localStorage.getItem('role') == 'DOCTOR'">Action</th>
+						<th>Etat</th>
+						<th>Date</th>
+                        <th>Consultation</th>
+					</tr>
+                    <tr *ngFor="let item of rendez_vous" class="mt-6">
+                        <td > {{item.id}}</td>
+                        <td *ngIf="localStorage.getItem('role') == 'PATIENT'">{{ item.staff.nom }} {{ item.staff.prenom }}</td>
+                       <td *ngIf="localStorage.getItem('role') == 'DOCTOR'">{{item.patient.nom}}{{item.patient.prenom}}</td>
+                        <td *ngIf="localStorage.getItem('role') == 'DOCTOR'">
+
+                            <p-button (click)="confirm(item.id)" icon="pi pi-check" label="Confirmer"></p-button>
+                        </td>
+                        <td><p-tag [value]="item.etat" [severity]="getcolor(item.etat)"></p-tag></td>
+                        <td>{{ item.date | date }}</td>
+                        <td><p-button label="consultation" [severity]="item.etat == 'ACCEPT'?'success':'danger'" (click)="consultation(item.etat,item)"></p-button> </td>
+                        <hr style="height: 20px;">
+                    </tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+<p-toast></p-toast>
+<p-confirmDialog #cd>
+    <ng-template pTemplate="headless" let-message>
+        <div class="flex flex-column align-items-center p-5 surface-overlay border-round">
+            <div class="border-circle bg-primary inline-flex justify-content-center align-items-center h-6rem w-6rem -mt-8">
+                <i class="pi pi-question text-5xl"></i>
+            </div>
+            <span class="font-bold text-2xl block mb-2 mt-4">{{ message.header }}</span>
+            <p class="mb-0">{{ message.message }}</p>
+            <div class="flex align-items-center gap-2 mt-4">
+                <button pButton label="ACCEPT" (click)="cd.accept()" class="w-8rem"></button>
+                <button pButton label="REFUSE" (click)="cd.reject()" class="p-button-outlined w-8rem "></button>
+            </div>
+        </div>
+    </ng-template>
+</p-confirmDialog>

@@ -1,0 +1,26 @@
+<div class="grid p-fluid">
+    <div class="col-12 lg:col-6">
+        <div class="card">
+            <h5 class="text-left w-full">Nombre de Médecin</h5>
+            <!--code here-->
+            <h2>{{ doctors }}médecin</h2>
+            <p-chart type="doughnut" [data]="data" [options]="options" />
+        </div>
+
+        <div class="card flex flex-column align-items-center">
+            <h5 class="text-left w-full">Répartition démographique des patients</h5>
+            <h6>Nombre de Patients Total: {{ patients }} Personne</h6>
+            <p-chart type="pie" [data]="pieData" [options]="pieOptions"></p-chart>
+        </div>
+    </div>
+    <div class="col-12 lg:col-6">
+        <div class="card">
+            <h5 class="text-left w-full">Répartition des Rendez-vous : Acceptés vs Refusés</h5>
+            <p-chart type="bar" [data]="basicData" [options]="basicOptions" />
+        </div>
+        <div class="card" *ngIf="localStorage.getItem('role')=='DOCTOR'">
+            <h5 class="text-left w-full">Mon répartition des Rendez-vous : Acceptés vs Refusés</h5>
+            <p-chart type="bar" [data]="basicData2" [options]="basicOptions2" />
+        </div>
+    </div>
+</div>

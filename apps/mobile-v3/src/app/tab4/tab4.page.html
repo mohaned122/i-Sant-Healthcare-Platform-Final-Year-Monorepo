@@ -1,0 +1,47 @@
+<!--avatar-->
+<ion-content color="silver" >
+  <ion-card color="primary" class="profile">
+    <div align="center" class="image">
+      <ion-avatar>
+        <img *ngIf="imageToShow" [src]="imageToShow" alt="User Image" width="100%">
+      </ion-avatar>
+    </div>
+    <br>
+    <ion-item lines="none" class="profile-name">
+      <ion-label class="ion-text-center">
+        <ion-text color="secondary">{{ nom }} {{ prenom }}</ion-text>
+        <p>
+          <ion-text color="dark">Patient</ion-text>
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <ion-card class="option">
+    <ion-row>
+      <ion-col *ngFor="let i of items;let index = index" lines="none" size="4" [ngClass]="{'borderBottom' : ((index) * 3) <= items. length,paddingTop: index >= 3}">
+
+        <ion-label class="ion-text-center">
+          <ion-avatar>
+            <ion-icon [name]="i.icon" [color]="i.color"></ion-icon>
+          </ion-avatar>
+          <p>{{i.name}}</p>
+        </ion-label>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+  <div class="qr">
+    <ion-item class="option2">
+      <p class="text-center">
+        There is no standard normal.
+        Normal is subjective.
+        There are seven billion versions
+        of normal on this planet.
+      </p>
+      <h4 class="text-center">Matt Haig</h4>
+    </ion-item>
+  </div>
+  <div class="ion-align-items-end">
+    <ion-button (click)="logout()" expand="block" color="danger">Déconnexion</ion-button>
+  </div>
+</ion-content>

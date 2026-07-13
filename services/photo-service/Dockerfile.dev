@@ -1,0 +1,18 @@
+# Development Dockerfile with hot reload
+FROM maven:3.9-eclipse-temurin-17
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY .mvn/ .mvn/
+COPY mvnw mvnw.cmd pom.xml ./
+
+RUN ./mvnw dependency:go-offline -B
+
+EXPOSE 8081
+
+CMD ["./mvnw", "spring-boot:run"]

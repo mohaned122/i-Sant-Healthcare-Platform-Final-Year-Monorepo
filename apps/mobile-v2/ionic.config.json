@@ -1,0 +1,8 @@
+{
+  "name": "i-Sante2",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "id": "3f0da108"
+}

@@ -1,0 +1,87 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card grid">
+            <div class="col-6">
+                <h3>information consultation</h3>
+                <p><b>patient:</b> {{patient}}</p>
+                <p><b>docteur:</b> {{docteur}}</p>
+                <p><b>date de passassion rendez-vous:</b> {{dateRdv}}</p>
+                <p><b>date consultation:</b> {{dateCon}}</p>
+            </div>
+            <div class="col-6 flex flex-column align-items-center">
+                <h3>Engistrez la consultion</h3>
+                <div class="pt-3">
+                    <i class="pi pi-microphone" style="font-size: 5rem"></i>
+                    <i class="pi pi-video" style="font-size: 5rem"></i>
+                </div>
+                <div class="pt-3">
+                    <i class="pi pi-pause" ></i>
+                    <i class="pi pi-stop-circle" ></i>
+                    <i class="pi pi-stopwatch" ></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card grid">
+            <h3 class="col-12">Dépences</h3>
+            <div class="col-12 md:col-6 p-fluid">
+                <input type="text" id="nom" pInputText  class="field" placeholder="le nom de element utiliser" [(ngModel)]="nom">
+                <input type="number" id="prix" pInputText class="field" placeholder="le prix d'element utilisez" [(ngModel)]="prix">
+                <input type="number" id="nb" pInputText class="field" placeholder="le nombre d'element utilisez" [(ngModel)]="nb">
+                <input type="text" id="cause" pInputText class="field"  placeholder="pourqoui étes vous utilisez ce elements" [(ngModel)]="cause">
+            </div>
+            <div class="col-12 md:col-6">
+                <div class="flex flex-row justify-content-around">
+                    <b>nom</b>
+                    <b>prix</b>
+                    <b>nombre</b>
+                    <b>cause</b>
+                </div>
+                <p-scrollPanel [style]="{ width: '100%',height: '170px'}" styleClass="custombar1">
+                    <p class="flex flex-row justify-content-around" *ngFor="let item of tab">
+                        <span>{{item.nom}}</span>
+                        <span>{{item.prix}}</span>
+                        <span>{{item.nb}}</span>
+                        <span>{{item.cause}}</span>
+                    </p>
+                </p-scrollPanel>
+            </div>
+            <p-button label="Submit" icon="pi pi-check" iconPos="right" (click)="chargerTab()"></p-button>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h3>Diagnostics</h3>
+            <p-accordion [activeIndex]="0">
+                <p-accordionTab header="Symptômes actuels">
+                   <span class="p-float-label p-fluid">
+                       <textarea id="float-input" rows="5" cols="30" pInputTextarea [autoResize]="true"></textarea>
+                       <label for="float-input">section de symptômes actuels</label>
+                   </span>
+                </p-accordionTab>
+                <p-accordionTab header="Plan de traitement">
+                    <span class="p-float-label p-fluid">
+                       <textarea id="float-input" rows="5" cols="30" pInputTextarea [autoResize]="true"></textarea>
+                       <label for="float-input">section de Plan de traitement</label>
+                   </span>
+                </p-accordionTab>
+                <p-accordionTab header="Conseils">
+                   <span class="p-float-label p-fluid">
+                       <textarea id="float-input" rows="5" cols="30" pInputTextarea [autoResize]="true"></textarea>
+                       <label for="float-input">section de conseils</label>
+                   </span>
+                </p-accordionTab>
+            </p-accordion>
+            <p-button label="Submit" icon="pi pi-check" iconPos="right"></p-button>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h3>document rendez-vous</h3>
+            <p-fileUpload name="demo[]" url="https://www.primefaces.org/cdn/api/upload.php"  [multiple]="true" accept="image/*" maxFileSize="1000000">
+
+            </p-fileUpload>
+        </div>
+    </div>
+</div>

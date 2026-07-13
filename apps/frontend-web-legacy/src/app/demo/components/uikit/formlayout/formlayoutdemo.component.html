@@ -1,0 +1,156 @@
+<div class="grid">
+    <div class="col-12 flex justify-content-end">
+        <p-dialog header="Dialog" [(visible)]="display" [modal]="true" showEffect="fade" [style]="{width: '30vw'}" [breakpoints]="{'960px': '75vw'}">
+            <p class="line-height-3 m-0">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit
+                in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+            <ng-template pTemplate="footer">
+                <button pButton icon="pi pi-check" (click)="display=false" label="Ok" class="p-button-outlined"></button>
+            </ng-template>
+        </p-dialog>
+        <div class="grid">
+            <div class="col-12">
+                <button (click)="display=true" pButton icon="pi pi-external-link" class="btn-secondary" label="prendre rendez-vous"></button>
+            </div>
+        </div>
+    </div>
+        <!--photo de profile-->
+	<div class="col-12 md:col-3">
+		<div class="card p-fluid">
+			<img src="assets\demo\images\blocks\hero\hero-1.png" width="100%">
+		</div>
+	</div>
+    <!--information generale-->
+	<div class="col-12 md:col-9">
+		<div class="card p-fluid">
+            <h4>information medecin</h4>
+			<div class="field grid">
+				<label htmlFor="name3" class="col-12 mb-2 md:col-2 md:mb-0">Nom & Prenom</label>
+				<div class="col-12 md:col-10">
+					<input pInputText id="name3" type="text" />
+				</div>
+			</div>
+			<div class="field grid">
+				<label htmlFor="email3" class="col-12 mb-2 md:col-2 md:mb-0">specialité</label>
+				<div class="col-12 md:col-10">
+					<input pInputText id="email3" type="text" />
+				</div>
+			</div>
+            <div class="field grid">
+                <label htmlFor="email3" class="col-12 mb-2 md:col-2 md:mb-0">lieu</label>
+                <div class="col-12 md:col-10">
+                    <input pInputText id="email3" type="text" />
+                </div>
+            </div>
+		</div>
+
+	</div>
+    <!--information de contacte-->
+	<div class="col-12">
+		<div class="card">
+			<h5>information de contacte</h5>
+			<div class="p-fluid p-formgrid grid">
+				<div class="col-12 md:col-5">
+                    <div class="col-12 md:col-8">
+                        <button pButton pRipple type="button" label="google map" class="p-button-raised p-button-secondary" icon="pi pi-map"></button>
+                        <button pButton pRipple type="button" label="appler" class="mt-3 p-button-raised p-button-success" icon="pi pi-phone"></button>
+                        <p class="mt-3"><i class="pi pi-map-marker"></i> 16 bis Avenue Taieb Mhiri, immeuble Wiem, Rdc App N1 La Marsa 2078 Tunis Tunisie</p>
+                    </div>
+				</div>
+
+				<div class="col-12 md:col-7">
+					<img src="assets\demo\images\blocks\logos\img.png" width="100%">
+				</div>
+			</div>
+		</div>
+	</div>
+    <!--information de bibliographie-->
+    <div class="col-12">
+        <div class="card">
+            <h5>bibliographie</h5>
+            <p-tabView orientation="left">
+                <p-tabPanel header="introductio" class="line-height-3 m-0">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+                    consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                    pariatur.
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
+                    est laborum.
+                </p-tabPanel>
+                <p-tabPanel header="certification" class="line-height-3 m-0">
+                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+                    totam rem aperiam, eaque
+                    ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
+                    enim ipsam voluptatem quia
+                    voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
+                    voluptatem sequi nesciunt.
+                    Consectetur, adipisci velit, sed quia non numquam eius modi.
+                </p-tabPanel>
+                <p-tabPanel header="specialitée" class="line-height-3 m-0">
+                    At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum
+                    deleniti atque corrupti quos dolores
+                    et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui
+                    officia deserunt mollitia animi, id est laborum et dolorum fuga.
+                    Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est
+                    eligendi optio cumque nihil impedit
+                    quo minus.
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <!--information sur les horaire de travail-->
+    <div class="col-12">
+        <div class="card">
+            <h5>Les horaire de travail</h5>
+            <div class="w-6">
+                <div class="flex flex-row justify-content-between">
+                    <div>JOUR</div>
+                    <div>SEANCE1</div>
+                    <div>SEANCE2</div>
+                </div>
+                <div class="flex flex-row justify-content-between mt-2">
+                    <div>lundi</div>
+                    <div>8:00-12:00</div>
+                    <div>14:00-17:00</div>
+                </div>
+                <div class="flex flex-row justify-content-between mt-2">
+                    <div>lundi</div>
+                    <div>8:00-12:00</div>
+                    <div>14:00-17:00</div>
+                </div>
+                <div class="flex flex-row justify-content-between mt-2">
+                    <div>lundi</div>
+                    <div>8:00-12:00</div>
+                    <div>14:00-17:00</div>
+                </div>
+                <div class="flex flex-row justify-content-between mt-2">
+                    <div>lundi</div>
+                    <div>8:00-12:00</div>
+                    <div>14:00-17:00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--photo sur le cabinet-->
+    <div class="col-12">
+        <div class="card">
+            <h5>Cabinet</h5>
+            <p-galleria [value]="images" [responsiveOptions]="galleriaResponsiveOptions"
+                        [containerStyle]="{'max-width': '1000px', 'margin':'auto'}" [numVisible]="6" [circular]="true">
+                <ng-template pTemplate="item" let-item>
+                    <img [src]="item.itemImageSrc" style="width: 100%; display: block;"/>
+                </ng-template>
+                <ng-template pTemplate="thumbnail" let-item>
+                    <div class="grid nogutter justify-center">
+                        <img [src]="item.thumbnailImageSrc" style="display: block;"/>
+                    </div>
+                </ng-template>
+            </p-galleria>
+        </div>
+    </div>
+</div>

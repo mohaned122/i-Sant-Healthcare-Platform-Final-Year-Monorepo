@@ -1,0 +1,106 @@
+<div class="grid p-fluid">
+	<div class="col-12 md:col-6">
+		<div class="card">
+            <div class="rounded-circle">
+                <p-image [src]="imageToShow" alt="Image" width="250"  [preview]="true"></p-image>
+            </div>
+            <h5>generale</h5>
+			<div class="grid formgrid">
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<input type="text" pInputText placeholder="nom" name="nom" [(ngModel)]="patient.nom">
+				</div>
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<input type="text" pInputText placeholder="prénom"  name="prenom" [(ngModel)]="patient.prenom"/>
+				</div>
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                    <p-calendar [showIcon]="true" inputId="icon" [(ngModel)]="patient.dateNaissance"></p-calendar>
+				</div>
+			</div>
+
+			<h5>Donné privé</h5>
+			<div class="grid formgrid">
+				<div class="col-12 mb-2 lg:col-6 lg:mb-0">
+					<span class="p-input-icon-left">
+						<i class="pi pi-user"></i>
+			            <input type="text" pInputText placeholder="sexe" value="{{patient.sexe}}">
+					</span>
+				</div>
+                <div class="col-12 mb-2 lg:col-6 lg:mb-0">
+					<span class="p-input-icon-left">
+						<i class="pi pi-heart-fill"></i>
+			            <input type="text" pInputText placeholder="groupe Sanguin" value="{{patient.groupeSanguin}}">
+					</span>
+                </div>
+
+			</div>
+			<span class="p-float-label mt-3">
+				<p-autoComplete [(ngModel)]="patient.adresse" [dropdown]="false">
+			</p-autoComplete>
+			</span>
+
+            <h5>némuro de télephone</h5>
+            <p-inputNumber mode="decimal" [showButtons]="true" [min]="0" [max]="99999999" [(ngModel)]="patient.tel">
+            </p-inputNumber>
+
+		</div>
+
+		<div class="card">
+            <div class="grid">
+                <div class="col-12">
+                    <h5>poid</h5>
+                    <input type="text" pInputText [(ngModel)]="patient.poids" readonly/>
+                    <p-slider [(ngModel)]="patient.poids" [min]="2" [max]="300" [step]="0.1" (onChange)="imcfunction()"></p-slider>
+                    <h5>taille</h5>
+                    <input type="text" pInputText [(ngModel)]="patient.taille" readonly/>
+                    <p-slider [(ngModel)]="patient.taille" [max]="3" [step]="0.01" (onChange)="imcfunction()"></p-slider>
+                    <h5>IMC</h5>
+                    <input type="text" pInputText [(ngModel)]="imc" readonly/>
+                    <p-slider [(ngModel)]="imc"></p-slider>
+                </div>
+                <div class="col-12 mt-3">
+                    <p>
+                        Un IMC de 23 indique une corpulence normale, suggérant un bon équilibre entre poids et taille.
+                    </p>
+                </div>
+
+            </div>
+		</div>
+
+	</div>
+
+	<div class="col-12 md:col-6">
+		<div class="card grid">
+			<img src="assets\demo\images\patient\our.png" class="col-12 md:col-6">
+            <div class="col-12 md:col-6">
+                <p><b>poid:</b> <input type="text" pInputText [(ngModel)]="patient.poids"> </p>
+                <p><b>taille:</b><input type="text" pInputText [(ngModel)]="patient.taille"></p>
+                <p><b>sang:</b><input type="text" pInputText [(ngModel)]="patient.groupeSanguin"></p>
+                <p><b>gendre:</b><input type="text" pInputText [(ngModel)]="patient.sexe"></p>
+                <p><b>allergique:</b><input type="text" pInputText [value]="history.allergique ? 'oui' : 'non'"></p>
+                <p></p>
+            </div>
+		</div>
+
+        <div class="card">
+            <h5>historique medical</h5>
+            <p-table [value]="consultation" styleClass="p-datatable-striped">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>doctor</th>
+                        <th>specialité</th>
+                        <th>code</th>
+                        <th>date</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-consult>
+                    <tr>
+                        <td>{{consult.rendezVous.staff.nom}} {{consult.rendezVous.staff.prenom}}</td>
+                        <td>{{consult.rendezVous.staff.speciality}}</td>
+                        <td>{{consult.id}}</td>
+                        <td>{{consult.dateConsultation | date}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+	</div>
+</div>

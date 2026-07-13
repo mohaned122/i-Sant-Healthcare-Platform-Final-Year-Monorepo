@@ -1,0 +1,22 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <h3>information consultation</h3>
+            <p><b>patient:</b> {{patient}}</p>
+            <p><b>docteur:</b> {{docteur}}</p>
+            <p><b>date de passassion rendez-vous:</b> {{dateRdv | date}}</p>
+            <p><b>durrée:</b> 30 min</p>
+            <p><b>depence:</b> {{depense |currency:'DT'}} </p>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h3>document rendez-vous</h3>
+            <div class="flex flex-wrap gap-2">
+                <p-button label="telecharger ordenance"  loadingIcon="pi pi-bell" (click)="getOrdennace()" *ngIf="ordonnanceObj != null "></p-button>
+                <p-button label="telecharger certificate"  loadingIcon="pi pi-bell" (click)="getCertificate()"></p-button>
+                <p-button label="telecharger facture"  loadingIcon="pi pi-bell" (click)="getFactures()" *ngIf="factureObj != null"></p-button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="card">
+    <p-table [value]="admins" styleClass="p-datatable-striped" [tableStyle]="{'min-width': '50rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Code</th>
+                <th>Nom & Prenom</th>
+                <th>Telephone</th>
+                <th>Adresse</th>
+                <th>Genre</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-admin>
+            <tr>
+                <td>{{admin.id}}</td>
+                <td>{{admin.nom}} {{admin.prenom}}</td>
+                <td>{{admin.tel}}</td>
+                <td>{{admin.adresse}}</td>
+                <td>{{admin.sexe}}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

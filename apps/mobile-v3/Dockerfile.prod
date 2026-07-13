@@ -1,0 +1,22 @@
+# Production Dockerfile for Ionic (Capacitor Android build)
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
+
+COPY . .
+
+RUN npm run build
+
+# Note: For Capacitor Android builds, you need a different approach
+# This is for web build only
+FROM nginx:alpine
+
+COPY --from=builder /app/www /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

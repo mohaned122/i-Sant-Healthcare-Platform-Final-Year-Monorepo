@@ -1,0 +1,16 @@
+
+<div class="card">
+    <p-scrollPanel [style]="{ width: '100%', height: '70vh' }" styleClass="custombar1">
+        <div class="flex justify-content-around py-2 border-bottom-1 surface-border" *ngFor="let i of notification">
+            <div class="w-3rem h-3rem flex align-items-center justify-content-center bg-blue-100 border-circle mr-3 flex-shrink-0">
+                <p-avatar label="V" styleClass="mr-2" size="large" [style]="{ 'background-color': '#2196F3', color: '#ffffff' }" shape="circle"></p-avatar>
+            </div>
+            <span class="text-900 line-height-3">{{ i.sender.prenom }} {{i.sender.nom}}</span>
+            <span class="text-700"> {{ i.msg }}</span>
+            <span class="text-blue-500">{{ Date.now() | date}}</span>
+            <span>
+                <p-button icon="pi pi-trash" severity="warning"></p-button>
+            </span>
+        </div>
+    </p-scrollPanel>
+</div>

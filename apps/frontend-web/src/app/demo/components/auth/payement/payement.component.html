@@ -1,0 +1,47 @@
+<div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden" >
+    <div class="flex flex-column align-items-center justify-content-center">
+        <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+            <div class="w-full surface-card py-8 px-5 sm:px-8" style="border-radius:53px">
+                <div class="text-center mb-5">
+                    <div class="text-900 text-3xl font-medium mb-3">Payment Information</div>
+                    <span class="text-600 font-medium">Please enter your payment details</span>
+                </div>
+
+                <form (ngSubmit)="save()">
+                    <div class="flex flex-wrap gap-3 mb-3">
+                        <div class="flex align-items-center">
+                            <p-radioButton name="cash" value="cash" [(ngModel)]="name" inputId="ingredient1"></p-radioButton>
+                            <label for="ingredient1" class="ml-2">cash</label>
+                        </div>
+
+                        <div class="flex align-items-center">
+                            <p-radioButton name="D17" value="D17" [(ngModel)]="name" inputId="ingredient2"></p-radioButton>
+                            <label for="ingredient2" class="ml-2">D17</label>
+                        </div>
+
+                        <div class="flex align-items-center">
+                            <p-radioButton name="visa" value="visa" [(ngModel)]="name" inputId="ingredient3"></p-radioButton>
+                            <label for="ingredient3" class="ml-2">visa</label>
+                        </div>
+
+                        <div class="flex align-items-center">
+                            <p-radioButton name="flouci" value="flouci" [(ngModel)]="name" inputId="ingredient4"></p-radioButton>
+                            <label for="ingredient4" class="ml-2">flouci</label>
+                        </div>
+                    </div>
+
+                    <label for="cardNumber" class="block text-900 text-xl font-medium mb-2">card Number</label>
+                    <input id="cardNumber" type="text" placeholder="Card Number" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem" [(ngModel)]="cardNumber" name="cardNumber">
+
+                    <label for="expiryDate" class="block text-900 text-xl font-medium mb-2">expiry Date</label>
+                    <input id="expiryDate" type="text" placeholder="MM/YY" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem" [(ngModel)]="expiryDate" name="expiryDate">
+
+                    <label for="securityCode" class="block text-900 text-xl font-medium mb-2">security Code</label>
+                    <p-password id="securityCode" [(ngModel)]="securityCode" placeholder="securityCode" [toggleMask]="true" styleClass="mb-5" inputStyleClass="w-full p-3 md:w-30rem" name="securityCode"></p-password>
+                    <br>
+                    <button pButton pRipple label="check out" class="p-3 text-xl" type="submit"></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

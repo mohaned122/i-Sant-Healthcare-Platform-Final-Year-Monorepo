@@ -1,0 +1,42 @@
+<ion-header class="ion-no-border">
+  <ion-item lines="none" class="raduis" color="custom">
+    <ion-searchbar show-clear-button="focus" animated="true" placeholder="Rechercher un médecin" color="light" [(ngModel)]="nom" (ionChange)="getDoctorsByNom()"></ion-searchbar>
+  </ion-item>
+</ion-header>
+
+<ion-content color="silver" style="height: 70%;overflow-y: scroll;">
+  <ion-card>
+    <ion-list>
+      <ion-item>
+        <ion-input label="localisation" [(ngModel)]="address"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="specialité" [(ngModel)]="localisation"></ion-input>
+      </ion-item>
+    </ion-list>
+    <ion-button expand="full" (click)="getDoctorsBySpecialityOrLocalisation()">Recherche</ion-button>
+  </ion-card>
+  <h1 class="ion-text-center"><span>Docteurs:</span></h1>
+  <div color="silver" *ngFor="let item of doctors">
+    <ion-card color="primary">
+      <ion-item lines="none" >
+        <ion-avatar slot="start">
+          <img [src]="item.sexe === 'HOMME' ? 'assets/avatar/avatar.png' : 'assets/avatar/femaleDoctor.png'" alt="avatar">
+        </ion-avatar>
+        <ion-label><p>{{ item.speciality }},</p><h3>{{ item.nom }} {{ item.prenom }}</h3><h4><ion-icon name="star" color="gold"></ion-icon><span>4.9(45 Reviews)</span></h4></ion-label>
+        <ion-button slot="end" (click)="open(item.id)" >Prendre RDV</ion-button>
+      </ion-item>
+    </ion-card>
+  </div>
+</ion-content>
+<!--[formGroup]="myForm" (ngSubmit)="submitForm()"-->
+<ion-content *ngIf="ok" >
+    <ion-item>
+      <ion-input name="input3" type="date" [(ngModel)]="date"></ion-input>
+    </ion-item>
+
+    <ion-button (click)="addRDV()">Submit</ion-button>
+    <ion-button (click)="ok = false"color="danger">Annuler</ion-button>
+</ion-content>
+

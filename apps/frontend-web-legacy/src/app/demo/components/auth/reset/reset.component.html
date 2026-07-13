@@ -1,0 +1,108 @@
+<div style="height:100vh;" class="flex flex-column align-items-center justify-content-center">
+    <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+        <div class="card" style="border-radius:56px;">
+            <h3 class="text-center">Reset Password</h3>
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="email"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value1"
+                />
+                <label for="inputtext">email</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="tel"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value2"
+                />
+                <label for="inputtext">telephone</label>
+            </span>
+                </div>
+                <!--btn group-->
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="Next" icon="pi pi-angle-double-right" (click)="disableFuction()"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" type="reset"></button>
+                    </span>
+                </div>
+
+
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="number"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value3"
+                    name="nb2"
+                    [disabled]="dis"
+                />
+                <label for="inputtext">code email</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="number"
+                    id="inputtext"
+                    name="nb"
+                    pInputText
+                    [(ngModel)]="value4"
+                    [disabled]="dis"
+                />
+                <label for="inputtext">telephone code</label>
+            </span>
+                </div>
+                <!--btn group-->
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="Next" icon="pi pi-angle-double-right" (click)="boolFuction()"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" type="reset"></button>
+                    </span>
+                </div>
+
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-password [(ngModel)]="value5" [toggleMask]="true" [disabled]="passBool">
+                    <ng-template pTemplate="header">
+                         <h6>Pick a password</h6>
+                         </ng-template>
+                         <ng-template pTemplate="footer">
+                             <p-divider></p-divider>
+                             <p class="mt-2">Suggestions</p>
+                             <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+                                <li>At least one lowercase</li>
+                                <li>At least one uppercase</li>
+                                <li>At least one numeric</li>
+                                <li>Minimum 8 characters</li>
+                             </ul>
+                         </ng-template>
+                </p-password>
+                <label for="passe">mot de passe</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-password [(ngModel)]="value6" [disabled]="passBool">
+                </p-password>
+                <label for="confirme-passe">confirmez mot de passe</label>
+            </span>
+                </div>
+                <!--btn group-->
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="Done" icon="pi pi-check"  [routerLink]="['/auth/login']"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" type="reset"></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

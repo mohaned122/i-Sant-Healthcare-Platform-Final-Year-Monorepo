@@ -1,0 +1,55 @@
+<div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
+    <div class="flex flex-column align-items-center justify-content-center">
+        <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+            <div class="w-full surface-card py-8 px-5 sm:px-8" style="border-radius:53px">
+                <div class="text-center mb-5">
+                    <div class="text-900 text-3xl font-medium mb-3">Bonjour!</div>
+                    <span class="text-600 font-medium">Inscrivez-vous pour une meilleure santé</span>
+                </div>
+                <form (ngSubmit)="OnSignUp()" >
+                    <label for="nom" class="block text-900 text-xl font-medium mb-2">nom*</label>
+                    <input id="nom" type="text" placeholder="nom" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="firstName" [(ngModel)]="user.firstName">
+
+                    <label for="prenom" class="block text-900 text-xl font-medium mb-2">Prenom*</label>
+                    <input id="prenom" type="text" placeholder="prenom" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="lastName" [(ngModel)]="user.lastName">
+
+                    <label for="email1" class="block text-900 text-xl font-medium mb-2">Email*</label>
+                    <input id="email1" type="text" placeholder="Email address" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="mail" [(ngModel)]="user.email">
+
+                    <label for="localisation" class="block text-900 text-xl font-medium mb-2">localisation*</label>
+                    <input id="localisation" type="text" placeholder="lien google map" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="adress" [(ngModel)]="user.adress">
+
+                    <label for="tel" class="block text-900 text-xl font-medium mb-2">telephone</label>
+                    <input id="tel" type="text" placeholder="telephone" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="tel" [(ngModel)]="user.tel">
+
+                    <label for="dns" class="block text-900 text-xl font-medium mb-2">Date de naissance*</label>
+                    <p-calendar id="dns" [(ngModel)]="date" styleClass="mb-5" placeholder="Date de naissance" inputStyleClass="w-full p-3 md:w-30rem" name="dns"></p-calendar>
+
+                    <label for="cin" class="block text-900 text-xl font-medium mb-2">Cart d'identification national*</label>
+                    <input id="cin" type="text" placeholder="votre adresse" pInputText class="w-full md:w-30rem mb-5" style="padding:1rem"  name="mail" [(ngModel)]="user.cin">
+
+                    <label for="imgp" class="block text-900 text-xl font-medium mb-2">image de profile*</label>
+                    <input type="file" name="image" pInputText (change)="onSelectChange($event)" id="imgp" style="padding:1rem">
+                    <div class="flex flex-column">
+                        <label for="genre" class="block text-900 text-xl font-medium mb-2">Genre*</label>
+                        <p-dropdown id="genre" [options]="sexe" name="genre" placeholder="genre" [(ngModel)]="user.genre" class="w-full md:w-30rem p-dropdown-vertical">
+                        </p-dropdown>
+
+                        <label for="taille" class="block text-900 text-xl font-medium mt-5 mb-2">Taille (cm)</label>
+                        <input id="taille" type="number" placeholder="Taille (cm)" pInputText class="mb-5 p-inputtext-outlined" style="padding:1rem" name="taille" [(ngModel)]="user.taille">
+
+                        <label for="poids" class="block text-900 text-xl font-medium mb-2">Poids (kg)</label>
+                        <input id="poids" type="number" placeholder="Poids (kg)" pInputText class="p-inputtext-outlined" style="padding:1rem" name="poids" [(ngModel)]="user.poids">
+                    </div>
+
+
+
+                    <label for="password1" class="block text-900 font-medium mt-5 text-xl mb-2">Mot de passe*</label>
+                    <p-password id="password1" [(ngModel)]="user.password" placeholder="Password" [toggleMask]="true" styleClass="mb-5" inputStyleClass="w-full p-3 md:w-30rem" name="pass"></p-password>
+
+                    <button pButton pRipple label="s'inscrire" class="w-full p-3 text-xl" type="submit"></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

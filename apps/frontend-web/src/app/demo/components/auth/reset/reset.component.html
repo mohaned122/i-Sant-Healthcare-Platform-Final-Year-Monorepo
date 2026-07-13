@@ -1,0 +1,59 @@
+<div style="height:100vh;" class="flex flex-column align-items-center justify-content-center">
+    <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+        <div class="card" style="border-radius:56px;">
+            <h3 class="text-center">Réinitialiser le mot de passe</h3>
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12">
+                    <span class="p-float-label">
+                        <p-inputNumber [(ngModel)]="value7" ></p-inputNumber>
+                        <label >Le code de Validation</label>
+                    </span>
+                </div>
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <p-password [(ngModel)]="value5" [toggleMask]="true">
+                            <ng-template pTemplate="header">
+                                 <h6>choisiez une mot de passe</h6>
+                                 </ng-template>
+                                 <ng-template pTemplate="footer">
+                                     <p-divider></p-divider>
+                                     <p class="mt-2">Suggestions</p>
+                                     <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+                                        <li>At least one lowercase</li>
+                                        <li>At least one uppercase</li>
+                                        <li>At least one numeric</li>
+                                        <li>Minimum 8 characters</li>
+                                     </ul>
+                                 </ng-template>
+                        </p-password>
+                        <label >Nouveau mot de passe</label>
+                    </span>
+                </div>
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <p-password [(ngModel)]="value6" [toggleMask]="true">
+                            <ng-template pTemplate="header">
+                                 <h6>choisiez une mot de passe</h6>
+                                 </ng-template>
+                                 <ng-template pTemplate="footer">
+                                     <p-divider></p-divider>
+                                     <p class="mt-2">Suggestions</p>
+                                     <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+                                        <li>Ecrire le meme mot de passe</li>
+                                     </ul>
+                                 </ng-template>
+                        </p-password>
+                        <label>confirmez mot de passe</label>
+                    </span>
+                </div>
+                <!--btn group-->
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="Valider" icon="pi pi-check"  (click)="modificationPassword()"></button>
+                        <button pButton pRipple label="Annuler" icon="pi pi-trash" type="reset"></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

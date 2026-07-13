@@ -1,0 +1,17 @@
+<ion-content [fullscreen]="true" class="content-background">
+  <img src="assets/wave.svg" alt="wave" class="updown">
+  <div class="reset-container">
+    <ion-title>Réinitialiser le mot de passe</ion-title>
+    <p class="subtitle">Entrez votre adresse e-mail pour réinitialiser votre mot de passe.</p>
+  </div>
+
+  <form class="reset-form">
+    <div class="ion-padding">
+      <ion-item lines="none" class="input-item">
+        <ion-input type="email" placeholder="Email" class="input"></ion-input>
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+      </ion-item>
+    </div>
+    <ion-button expand="block" class="reset-button">Réinitialiser</ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,41 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <p-fileUpload name="demo[]" url="./upload.php" (onUpload)="onUpload($event)"
+                          [multiple]="true" accept="image/*" [maxFileSize]="1000000">
+                <ng-template pTemplate="content">
+                    <ul *ngIf="uploadedFiles.length">
+                        <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
+                    </ul>
+                </ng-template>
+            </p-fileUpload>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h5>Mes fichies</h5>
+            <p-treeTable [value]="files2" [columns]="cols">
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Date de création</th>
+                        <th><a>Ouvrir</a> </th>
+                        <th>Crée par</th>
+                        <th>Email</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+                    <tr>
+                        <td *ngFor="let col of columns; let i = index">
+                            <p-treeTableToggler [rowNode]="rowNode" *ngIf="i === 0"></p-treeTableToggler>
+                            <span *ngIf="col.field != 'lien'">{{rowData[col.field]}}</span>
+                            <span *ngIf="col.field == 'lien' && rowData[col.field]!= null && rowData['name'] == 'dossier medical'"><a (click)="getHistorique(rowData['email'])">ouvrir</a></span>
+                            <span *ngIf="col.field == 'lien' && rowData[col.field]!= null && rowData['name'] == 'médicaments' "><a>ouvrir</a></span>
+                            <span *ngIf="col.field == 'lien' && rowData[col.field]== null ">^_^</span>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+    </div>
+</div>

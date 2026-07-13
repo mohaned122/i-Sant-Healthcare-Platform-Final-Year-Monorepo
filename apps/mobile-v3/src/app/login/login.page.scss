@@ -1,0 +1,51 @@
+.content-background {
+  --background: #f2f2f2; /* Set background color */
+}
+
+.welcome-container {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.subtitle {
+  color: #555;
+}
+
+.login-form {
+  margin-top: 50px;
+}
+
+.input-item {
+  --border-color: #ddd; /* Set border color */
+  margin-bottom: 10px;
+}
+
+.input {
+  --placeholder-color: #999; /* Set placeholder color */
+}
+
+.forgot-password {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.forgot-link {
+  color: #007bff; /* Set link color */
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.signup-link a {
+  color: #007bff; /* Set link color */
+}
+
+.login-button {
+  margin-bottom: 30px;
+}
+
+.updown{
+  transform: rotate(180deg);
+}

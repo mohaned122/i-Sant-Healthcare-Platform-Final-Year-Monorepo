@@ -1,0 +1,55 @@
+<div style="height:100vh;" class="flex flex-column align-items-center justify-content-center">
+    <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+        <form class="card" style="border-radius:56px;" (ngSubmit)="OnSignUp()">
+            <h3 class="text-center">Bonjour Docteurs!</h3>
+            <p class="text-center">
+                Ne t'ennuie pas maintenant, nous avons encore une étape
+            </p>
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input type="text" id="num" pInputText [(ngModel)]="user.num_bereau_ordre" name="num">
+                <label for="num">numero bureau d'ordre</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input type="text" id="cnam" pInputText [(ngModel)]="user.cnam" name="cnam">
+                <label for="cnam">numero cnam</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input id="speciality" type="text" pInputText [(ngModel)]="user.speciality" name="speciality">
+                <label for="speciality">specialité</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="text" id="adresse" pInputText [(ngModel)]="user.adress" name="adresse">
+                <label for="adresse">adresse</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="file" name="image" pInputText (change)="onSelectChange($event)">
+            </span>
+                </div>
+                <div class="field col-12">
+            <span class="p-float-label">
+                <textarea id="certification" rows="3" cols="30" [(ngModel)]="user.certification" pInputTextarea name="certification"></textarea>
+                <label for="certification">A propos ton parcour proffesionnel</label>
+            </span>
+                </div>
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="submit" icon="pi pi-save"  type="submit"></button>
+                        <button pButton pRipple label="previous" icon="pi pi-angle-double-left"  [routerLink]="['/auth/sign-medecin1']"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" type="reset"></button>
+                        <button pButton pRipple label="Cancel" icon="pi pi-times" [routerLink]="['']"></button>
+                    </span>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

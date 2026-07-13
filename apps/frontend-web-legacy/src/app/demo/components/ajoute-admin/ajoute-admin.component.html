@@ -1,0 +1,93 @@
+<div class="card">
+    <h5>Mon Profile Administrateur A</h5>
+    <div class="grid p-fluid mt-3">
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="number"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value1"
+                />
+                <label for="inputtext">Id System</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="number"
+                    id="cin"
+                    pInputText
+                    [(ngModel)]="value2"
+                />
+                <label for="cin">Numero cin</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="nom"
+                    pInputText
+                    [(ngModel)]="nom"
+                />
+                <label for="nom">Nom</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="prenom"
+                    pInputText
+                    [(ngModel)]="value3"
+                />
+                <label for="prenom">Prenom</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-calendar
+                    inputId="calendar1"
+                    [(ngModel)]="value5"
+                ></p-calendar>
+                <label for="calendar1">Date de naissance</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-calendar
+                    inputId="calendar"
+                    [(ngModel)]="value5"
+                ></p-calendar>
+                <label for="calendar">Date de commence</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="role"
+                    pInputText
+                    [(ngModel)]="value4"
+                />
+                <label for="inputtext">Role</label>
+            </span>
+        </div>
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <p-inputNumber
+                    inputId="tele"
+                    [(ngModel)]="value6"
+                ></p-inputNumber>
+                <label for="tele">Telephone</label>
+            </span>
+        </div>
+        <div class="field col-4">
+            <p-fileUpload mode="basic" name="demo[]" url="https://www.primefaces.org/cdn/api/upload.php"
+            accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" [auto]="true"
+            chooseLabel="Browse"></p-fileUpload>
+        </div>
+    </div>
+    <p-button label="ajoute" icon="pi pi-check"></p-button>
+</div>

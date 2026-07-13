@@ -1,0 +1,86 @@
+<p-dialog header="Error" [(visible)]="err" [style]="{width: '50vw'}">
+    <p>
+        donnée invalide!!!
+    </p>
+</p-dialog>
+<div class="card">
+    <h5>Mon Profile Administrateur A</h5>
+    <form (ngSubmit)="OnSignUp()" class="grid p-fluid mt-3">
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="number" id="cin" name="cin" pInputText [(ngModel)]="user.cin">
+                <label for="cin">Numero cin</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="text" id="nom" name="nom" pInputText [(ngModel)]="user.firstName"/>
+                <label for="nom">Nom</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="text" id="prenom" name="prenom" pInputText [(ngModel)]="user.lastName">
+                <label for="prenom">Prenom</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <p-calendar [(ngModel)]="date" name="naissance"></p-calendar>
+                <label>Date de naissance</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                 <label for="genre" class="block text-900 text-xl font-medium mb-2">Genre*</label>
+                <p-dropdown id="genre" [options]="sexe" name="genre" placeholder="genre" [(ngModel)]="user.genre"></p-dropdown>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="text" name="adresse" id="adresse" pInputText [(ngModel)]="user.adress">
+                <label for="adresse">Adresse:</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input type="number" name="sal" id="sal" pInputText [(ngModel)]="user.sal">
+                <label for="sal">Salaire</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <p-inputNumber Id="tele" name="tel" [(ngModel)]="user.tel"></p-inputNumber>
+                <label for="tele">Telephone</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <p-password Id="pass" name="pass" [(ngModel)]="user.password"></p-password>
+                <label for="pass">Mot de passe</label>
+            </span>
+        </div>
+
+        <div class="field col-12 md:col-8">
+            <span class="p-float-label">
+                <input type="email" name="mail" id="email" pInputText [(ngModel)]="user.email">
+                <label for="email">email</label>
+            </span>
+        </div>
+
+        <div class="field col-4">
+            <input type="file" name="image" pInputText (change)="onSelectChange($event)">
+        </div>
+        <p-button label="ajoute" icon="pi pi-check" type="submit" class="field col-12" ></p-button>
+    </form>
+
+</div>

@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # Development overrides - use local source code with hot reload
+  backend-core:
+    build:
+      context: ../../services/backend-core
+      dockerfile: Dockerfile.dev
+    container_name: i-sante-backend-core-dev
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      SPRING_DEVTOOLS_LIVERELOAD_ENABLED: "true"
+    volumes:
+      - ../../services/backend-core:/app
+      - ~/.m2:/root/.m2
+    command: ./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    ports:
+      - "8080:8080"
+      - "5005:5005"  # Debug port
+
+  photo-service:
+    build:
+      context: ../../services/photo-service
+      dockerfile: Dockerfile.dev
+    container_name: i-sante-photo-service-dev
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    volumes:
+      - ../../services/photo-service:/app
+      - ~/.m2:/root/.m2
+      - photo_uploads:/app/uploads
+    command: ./mvnw spring-boot:run
+    ports:
+      - "8081:8081"
+
+  frontend-web:
+    build:
+      context: ../../apps/frontend-web
+      dockerfile: Dockerfile.dev
+    container_name: i-sante-frontend-web-dev
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ../../apps/frontend-web:/app
+      - /app/node_modules
+      - /app/dist
+    ports:
+      - "4200:4200"
+    command: npm start
+
+volumes:
+  photo_uploads:
+    external: false

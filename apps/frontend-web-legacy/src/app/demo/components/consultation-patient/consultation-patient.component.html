@@ -1,0 +1,63 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <h3>information consultation</h3>
+            <p><b>patient:</b> {{patient}}</p>
+            <p><b>docteur:</b> {{docteur}}</p>
+            <p><b>date de passassion rendez-vous:</b> {{dateRdv}}</p>
+            <p><b>date consultation:</b> {{dateCon}}</p>
+            <p><b>durrée:</b> {{durre}} min</p>
+            <p><b>depence:</b> {{depence |currency:'DT'}} </p>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h3>Diagnostics</h3>
+            <p-accordion [activeIndex]="0">
+                <p-accordionTab header="Symptômes actuels">
+                    <p>
+                        Maux de tête persistants,
+                        Fatigue chronique,
+                        Essoufflement lors d'efforts modérés,
+                        Vision floue occasionnelle.
+                    </p>
+                </p-accordionTab>
+                <p-accordionTab header="Plan de traitement">
+                    <p>
+                        Modification du mode de vie :
+
+                        Arrêt du tabac,
+                        Adoption d'un régime alimentaire équilibré pauvre en sel et en matières grasses,
+                        Encouragement à l'exercice physique régulier (30 minutes par jour, 5 jours par semaine),
+                        Gestion du stress par des techniques de relaxation,
+                        <br>
+                        Médicaments :
+
+                        Prescription d'un médicament antihypertenseur pour contrôler la pression artérielle,
+                        Prescription d'un médicament hypolipidémiant pour réduire le taux de cholestérol LDL,
+                        <br>
+                        Suivi médical :
+
+                        Suivi régulier avec le médecin pour évaluer la réponse au traitement et ajuster si nécessaire.
+                        Surveillance de la pression artérielle à domicile.
+                    </p>
+                </p-accordionTab>
+                <p-accordionTab header="Conseils">
+                    <p>
+                        {{diagnostics}}
+                    </p>
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <h3>document rendez-vous</h3>
+            <div class="flex flex-wrap gap-2">
+                <p-button label="telecharger ordenance"  loadingIcon="pi pi-bell"></p-button>
+                <p-button label="telecharger certificate"  loadingIcon="pi pi-bell"></p-button>
+                <p-button label="rapport"  loadingIcon="pi pi-bell"></p-button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="grid">
+    <!--acess rapide-->
+    <h2 class="col-12 text-center font-semibold">Bonjour, {{ p.nom }} {{ p.prenom }}</h2>
+    <div class="col-12 xl:col-6">
+        <div class="card" style="background-image: linear-gradient(to right, #fff 0%, #e0e0e0 100%);">
+            <h2>"</h2>
+            <p class="text-center">
+                {{qout.text}}
+            </p>
+            <h4 class="text-center">-{{ qout.author }}</h4>
+            <h2 class="text-right">"</h2>
+        </div>
+        <div class="card">
+            <h5>Rendez-vous prochaine</h5>
+            <p-table>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Id</th>
+                        <th >Medecin</th>
+                        <th >Etat </th>
+                        <th>Date</th>
+                    </tr>
+                    <tr *ngFor="let item of listRendezVous">
+                        <th>{{ item.id }}</th>
+                        <th >{{ item.staff.nom }} {{item.staff.prenom}}</th>
+                        <th >{{ item.etat }} </th>
+                        <th>{{ item.date }}</th>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+    <div class="col-12 xl:col-6">
+        <!--remarque-->
+        <div class="card">
+            <div class="flex align-items-center justify-content-between mb-4">
+                <h5>Remarques</h5>
+                <div>
+                    <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text p-button-plain" (click)="menu.toggle($event)"></button>
+                    <p-menu #menu [popup]="true" [model]=""></p-menu>
+                </div>
+            </div>
+
+            <ul class="p-0 mx-0 mt-0 mb-4 list-none">
+                <li class="flex align-items-center py-2 border-bottom-1 surface-border" *ngFor="let i of notes">
+                    <div class="w-3rem h-3rem flex align-items-center justify-content-center bg-blue-100 border-circle mr-3 flex-shrink-0">
+                        <p-avatar label="V" styleClass="mr-2" size="large" [style]="{ 'background-color': '#2196F3', color: '#ffffff' }" shape="circle"></p-avatar>
+                    </div>
+                    <span class="text-900 line-height-3">
+                            {{ i.user.nom }} {{i.user.prenom}}:
+                            <span class="text-700"> {{ i.contenu }}
+                                <span class="text-blue-500"> {{ i.date | date}}</span>
+                            </span>
+                        </span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

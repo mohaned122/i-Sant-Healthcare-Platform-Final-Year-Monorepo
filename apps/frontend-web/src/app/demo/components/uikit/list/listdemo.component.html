@@ -1,0 +1,108 @@
+<div class="grid">
+    <!--recharche form-->
+    <div class="col-12">
+        <form class="card" (submit)="searchByAdressOrSpeciality()">
+            <h5>Recherche des rendez-vous</h5>
+               <div class="p-fluid p-formgrid grid">
+                  <div class="field col-12 md:col-6">
+                      <label for="speciality">specialité</label>
+                     <input pInputText id="speciality" [(ngModel)]="speciality" name="speciality">
+                  </div>
+                <div class="field col-12 md:col-6">
+                    <label for="adresse">adresse</label>
+                    <input pInputText id="adresse" [(ngModel)]="adress" name="adresse">
+                </div>
+            </div>
+            <span class="p-buttonset">
+				<button pButton pRipple label="Recharche" icon="pi pi-search" type="submit"></button>
+				<button pButton pRipple label="Supprimer" icon="pi pi-trash" type="reset"></button>
+			</span>
+        </form>
+    </div>
+    <!--result div-->
+	<div class="col-12">
+		<div class="card">
+			<p-dataView #dv [value]="staff" [paginator]="true" [rows]="9" filterBy="name"  layout="grid">
+				<!--search bar-->
+                <ng-template pTemplate="header">
+					<div class="flex flex-column md:flex-row md:justify-content-between gap-2">
+						<span class="p-input-icon-left">
+                            <i class="pi pi-search" (click)="searchByNom()"></i>
+                            <input type="search" pInputText placeholder="Search by Name" [(ngModel)]="nom" name="name">
+                        </span>
+						<p-dataViewLayoutOptions></p-dataViewLayoutOptions>
+					</div>
+				</ng-template>
+                <!--horizentall item-->
+				<ng-template pTemplate="listItem">
+					<div class="col-12" *ngFor="let staf of staff">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        <h3 class="card-title">{{ staf.nom }} {{staf.prenom}}</h3>
+                                        <h6 class="card-subtitle mb-2 text-muted">{{ staf.speciality }}</h6>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">Email: {{ staf.email }}</li>
+                                            <li class="list-group-item">Phone: {{ staf.tel }}</li>
+                                            <li class="list-group-item">Localisation: {{ staf.adresse }}</li>
+                                        </ul>
+                                        <p-button class="btn btn-primary mt-3" (click)="voirProfile(staf.id, staf.email)">voir profile</p-button>
+                                        <p-button  class="btn btn-primary mt-3 ml-3" (click)="dialogOpen(staf.id)">prendre RDV</p-button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+				</ng-template>
+
+                <!--vertical item-->
+				<ng-template pTemplate="gridItem">
+					<div class="grid grid-nogutter">
+					    <div class="col-12 md:col-4" *ngFor="let staf of staff">
+                            <div class="card m-3 border-1 surface-border">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <h3 class="card-title">{{ staf.nom }} {{staf.prenom}}</h3>
+                                            <h6 class="card-subtitle mb-2 text-muted">{{ staf.speciality }}</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Email: {{ staf.email }}</li>
+                                                <li class="list-group-item">Phone: {{ staf.tel }}</li>
+                                                <li class="list-group-item">Localisation: {{ staf.adresse }}</li>
+                                            </ul>
+                                            <p-button class="btn btn-primary mt-3" (click)="voirProfile(staf.id, staf.email)">voir profile</p-button>
+                                            <p-button  class="btn btn-primary mt-3 ml-3" (click)="dialogOpen(staf.id)">prendre RDV</p-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+					    </div>
+					</div>
+				</ng-template>
+			</p-dataView>
+		</div>
+        <p-dialog header="Rendez Vous" [(visible)]="rdvP" [style]="{ width: '30rem' }">
+            <form class="flex flex-column justify-content-center">
+                <div >
+                    <input type="hidden" pInputText value="{{idStaff}}"  id="medecin" name="medecin" class="w-full" />
+                </div>
+                <div >
+                    <input type="hidden" pInputText [(ngModel)]="rdv.patient" id="patient" name="patient" class="w-full" />
+                </div>
+                <div >
+                    <label for="etat" class="block text-900 font-medium text-xl mb-2">Etat</label>
+                    <input type="text" pInputText [(ngModel)]="rdv.etat" id="etat" name="etat" class="w-full" readonly>
+                </div>
+                <div >
+                    <label for="date" class="block text-900 font-medium text-xl mb-2">Date</label>
+                    <p-calendar [(ngModel)]="rdv.date" id="date" dateFormat="yy-mm-dd" name="date" class="w-full"></p-calendar>
+                </div>
+            </form>
+            <ng-template pTemplate="footer">
+                <p-button icon="pi pi-times" (click)="rdvP = false"  label="annuler" pAutoFocus [autofocus]="true"></p-button>
+                <p-button icon="pi pi-check"  label="réserver" pAutoFocus [autofocus]="true" (click)="addRdv()"></p-button>
+            </ng-template>
+        </p-dialog>
+	</div>
+</div>

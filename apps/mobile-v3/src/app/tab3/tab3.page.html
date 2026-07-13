@@ -1,0 +1,13 @@
+<ion-header class="ion-no-border">
+  <ion-item lines="none" class="raduis" color="custom">
+    <p class="ion-text-center">Liste des rendez-vous</p>
+  </ion-item>
+</ion-header>
+
+<ion-content color="silver">
+  <div>
+    <ion-datetime presentation="date" (click)="searchDate(date)"  [highlightedDates]="highlightedDates" [showDefaultTitle]="true" [(ngModel)]="date">
+      <span slot="title">{{ searchDate(date) }}</span>
+    </ion-datetime>
+  </div>
+</ion-content>

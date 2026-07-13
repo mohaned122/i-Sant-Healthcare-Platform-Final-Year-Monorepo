@@ -1,0 +1,36 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-toast></p-toast>
+            <p-table [value]="staff">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Nom & prenom</th>
+                        <th>cin</th>
+                        <td>active</td>
+                        <th>bereau d'ordre</th>
+                        <th>specialité</th>
+                        <th>cnam</th>
+                        <td>action</td>
+                        <th>telephone</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-item>
+                    <tr>
+                        <td>{{item.nom}} {{item.prenom}}</td>
+                        <td>{{item.cin}}</td>
+                        <td>{{item.enable}}</td>
+                        <td>{{item.num_bereau_ordre}}</td>
+                        <td>{{item.speciality}}</td>
+                        <td>{{item.cnam}}</td>
+                        <td>
+                            <button pButton pRipple type="button"  icon="pi pi-trash" class="p-button-rounded p-button-text" (click)="DeleteStaff(item.email)"></button>
+                            <button pButton pRipple type="button"  icon="pi pi-check" class="p-button-rounded p-button-text" (click)="ActivezStaff(item.id)"></button>
+                        </td>
+                        <td><a href="tel:{{item.tel}}">{{item.tel}}</a> </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

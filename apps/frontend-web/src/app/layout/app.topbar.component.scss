@@ -1,0 +1,46 @@
+/* Style pour la liste des messages de chat */
+.chat-messages {
+    overflow-y: auto; /* Activer le défilement vertical si nécessaire */
+    max-height: calc(100% - 150px); /* Hauteur maximale - ajustez si nécessaire */
+}
+
+/* Style pour les éléments de message individuels */
+.chat-messages div {
+    margin-bottom: 10px; /* Marge inférieure */
+    padding: 5px 10px; /* Espacement intérieur */
+    border-radius: 5px; /* Bord arrondi */
+    background-color: #fff; /* Couleur de fond */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ombre */
+}
+
+/* Style pour le formulaire d'envoi de messages */
+.chat-input {
+    position: absolute; /* Position absolue par rapport au conteneur */
+    bottom: 20px; /* Distance par rapport au bas du conteneur - ajustez si nécessaire */
+    left: 20px; /* Distance par rapport à la gauche du conteneur - ajustez si nécessaire */
+    right: 20px; /* Distance par rapport à la droite du conteneur - ajustez si nécessaire */
+}
+
+/* Style pour le champ de saisie de message */
+.chat-input input[type="text"] {
+    width: calc(100% - 80px); /* Largeur du champ de saisie */
+    padding: 10px; /* Espacement intérieur */
+    border: 1px solid #ccc; /* Bordure */
+    border-radius: 5px; /* Bord arrondi */
+}
+
+/* Style pour le bouton d'envoi de message */
+.chat-input button {
+    width: 60px; /* Largeur du bouton */
+    padding: 10px; /* Espacement intérieur */
+    background-color: #007bff; /* Couleur de fond */
+    color: #fff; /* Couleur du texte */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Bord arrondi */
+    cursor: pointer; /* Curseur de souris */
+}
+
+/* Style pour le bouton d'envoi de message au survol */
+.chat-input button:hover {
+    background-color: #0056b3; /* Couleur de fond au survol */
+}

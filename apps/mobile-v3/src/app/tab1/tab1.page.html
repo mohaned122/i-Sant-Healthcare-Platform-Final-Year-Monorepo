@@ -1,0 +1,54 @@
+<ion-header class="ion-no-border">
+  <ion-item lines="none" >
+    <ion-avatar slot="start" >
+      <img *ngIf="imageToShow" [src]="imageToShow" alt="User Image" width="100%">
+    </ion-avatar>
+    <ion-label><p>Bonjour,</p><h3>{{ nom }} {{ prenom }}</h3></ion-label>
+  </ion-item>
+  <ion-item lines="none" class="raduis">
+    <ion-searchbar show-clear-button="focus" animated="true" placeholder="Rechercher un médecin" color="light"></ion-searchbar>
+  </ion-item>
+</ion-header>
+<h1 class="ion-text-center ion-color-silver" ><span>Explorez notre réseau social</span></h1>
+<ion-content>
+  <ion-grid color="silver">
+    <ion-row color="silver" class="ion-justify-content-center" >
+      <ion-card color="smoke" class="fit" (click)="linkTofacebook()">
+        <ion-card-content>
+          <img alt="facebook" src="assets\facebook.png" />
+          facebook
+        </ion-card-content>
+      </ion-card>
+      <ion-card color="smoke" class="fit" (click)="linkToYoutube()">
+        <ion-card-content>
+          <img alt="youtube" src="assets\youtube.png" />
+          youtube
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="smoke" class="fit" (click)="linkToTwitter()">
+        <ion-card-content>
+          <img alt="twitter" src="assets\twitter.png" />
+          Twitter
+        </ion-card-content>
+      </ion-card>
+
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<h1 class="ion-text-center ion-color-silver" ><span>Les Rendez Vous prochaines</span></h1>
+
+<ion-list  style="height: 45%;overflow-y: scroll;" >
+  <ion-card *ngFor="let item of RDV">
+    <ion-item lines="none">
+      <ion-label>
+        <p>{{ item.staff.speciality }}</p>
+        <h3>{{ item.staff.nom }} {{ item.staff.prenom }} - code:{{ item.id }}</h3>
+        <h4><span>ACCEPT</span></h4>
+      </ion-label>
+      <ion-button slot="end">24-04-24</ion-button>
+    </ion-item>
+  </ion-card>
+</ion-list>
+

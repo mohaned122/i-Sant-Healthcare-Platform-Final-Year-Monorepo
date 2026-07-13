@@ -1,0 +1,90 @@
+<div style="height:100vh;" class="flex flex-column align-items-center justify-content-center">
+    <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+        <div class="card" style="border-radius:56px;">
+            <h3 class="text-center">Hello Doctors</h3>
+            <p class="text-center">
+                Don't be bored now we have another step to help people jut be more patient
+            </p>
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value1"
+                />
+                <label for="inputtext">numero bureau d'ordre</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="inputtext"
+                    pInputText
+                    [(ngModel)]="value1"
+                />
+                <label for="inputtext">numero cnam</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-dropdown
+                    inputId="dropdown"
+                    [autoDisplayFirst]="false"
+                    [options]="cities"
+                    [(ngModel)]="value10"
+                    optionLabel="name"
+                ></p-dropdown>
+                <label for="dropdown">specialité</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <p-dropdown
+                    inputId="dropdown"
+                    [autoDisplayFirst]="false"
+                    [options]="cities"
+                    [(ngModel)]="value10"
+                    optionLabel="name"
+                ></p-dropdown>
+                <label for="dropdown">Le temps de travaill</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <textarea
+                    inputId="textarea"
+                    rows="3"
+                    cols="30"
+                    [(ngModel)]="value12"
+                    pInputTextarea
+                ></textarea>
+                <label for="textarea">presentez-vous</label>
+            </span>
+                </div>
+                <div class="field col-12 md:col-6">
+            <span class="p-float-label">
+                <textarea
+                    inputId="textarea"
+                    rows="3"
+                    cols="30"
+                    [(ngModel)]="value12"
+                    pInputTextarea
+                ></textarea>
+                <label for="textarea">A propos ton parcour proffesionnel</label>
+            </span>
+                </div>
+                <div class="field col-12">
+                    <span class="p-buttonset">
+                        <button pButton pRipple label="Next" icon="pi pi-angle-double-right"  [routerLink]="['/auth/sign-medecin3']"></button>
+                        <button pButton pRipple label="previous" icon="pi pi-angle-double-left"  [routerLink]="['/auth/sign-medecin1']"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" type="reset"></button>
+                        <button pButton pRipple label="Cancel" icon="pi pi-times" [routerLink]="['']"></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

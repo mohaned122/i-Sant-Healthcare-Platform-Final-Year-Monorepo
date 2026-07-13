@@ -1,0 +1,117 @@
+<div class="grid p-fluid">
+	<div class="col-12 md:col-6">
+		<div class="card">
+            <div class="rounded-circle">
+                <p-image src="assets/demo/images/galleria/galleria10.jpg" alt="Image" width="250"  [preview]="true"></p-image>
+            </div>
+            <h5>generale</h5>
+			<div class="grid formgrid">
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<input type="text" pInputText placeholder="nom" value="mohanned">
+				</div>
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<input type="text" pInputText placeholder="prénom" value="zayoud"/>
+				</div>
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                    <p-calendar [showIcon]="true" inputId="icon" [(ngModel)]="dateValue"></p-calendar>
+				</div>
+			</div>
+
+			<h5>Donné privé</h5>
+			<div class="grid formgrid">
+				<div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<span class="p-input-icon-left">
+						<i class="pi pi-user"></i>
+			            <p-dropdown [options]="gender" [(ngModel)]="selectedGendre" placeholder="gendre" [showClear]="true"></p-dropdown>
+					</span>
+				</div>
+                <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<span class="p-input-icon-left">
+						<i class="pi pi-user"></i>
+			            <p-dropdown [options]="gender" [(ngModel)]="selectedGendre" placeholder="marié" [showClear]="true"></p-dropdown>
+					</span>
+                </div>
+                <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+					<span class="p-input-icon-left">
+						<i class="pi pi-user"></i>
+			            <p-dropdown [options]="gender" [(ngModel)]="selectedGendre" placeholder="sang" [showClear]="true"></p-dropdown>
+					</span>
+                </div>
+			</div>
+			<span class="p-float-label mt-3">
+				<p-autoComplete [(ngModel)]="selectedCountryAdvanced" [suggestions]="filteredCountries" (completeMethod)="filterCountry($event)" field="name" [dropdown]="true">
+			</p-autoComplete>
+				<label for="float-input">adress</label>
+			</span>
+
+			<h5>bibliographie</h5>
+			<textarea rows="5" cols="30" placeholder="Your Message" pInputTextarea></textarea>
+
+            <h5>némuro de télephone</h5>
+            <p-inputNumber mode="decimal" [showButtons]="true" [min]="0" [max]="99999999" [(ngModel)]="phone">
+            </p-inputNumber>
+
+            <h5>age</h5>
+            <p-inputNumber mode="decimal" [showButtons]="true" [min]="0" [max]="100" [(ngModel)]="age">
+            </p-inputNumber>
+
+		</div>
+
+		<div class="card">
+            <div class="grid">
+                <div class="col-12">
+                    <h5>poid</h5>
+                    <input type="text" pInputText [(ngModel)]="poid" readonly/>
+                    <p-slider [(ngModel)]="poid" [min]="20" [max]="300" [step]="0.5" (onChange)="imcfunction()"></p-slider>
+                    <h5>taille</h5>
+                    <input type="text" pInputText [(ngModel)]="taille" readonly/>
+                    <p-slider [(ngModel)]="taille" [max]="3" [step]="0.05" (onChange)="imcfunction()"></p-slider>
+                    <h5>IMC</h5>
+                    <input type="text" pInputText [(ngModel)]="imc" readonly/>
+                    <p-slider [(ngModel)]="imc"></p-slider>
+                </div>
+                <div class="col-12 mt-3">
+                    <p>
+                        Un IMC de 23 indique une corpulence normale, suggérant un bon équilibre entre poids et taille.
+                    </p>
+                </div>
+
+            </div>
+		</div>
+
+	</div>
+
+	<div class="col-12 md:col-6">
+		<div class="card grid">
+			<img src="assets\demo\images\patient\Plan de travail 1.png" class="col-12 md:col-6">
+            <div class="col-12 md:col-6">
+                <p><b>poid:</b> <input type="text" pInputText [(ngModel)]="poid"> </p>
+                <p><b>taille:</b><input type="text" pInputText [(ngModel)]="taille"></p>
+                <p><b>sang:</b><input type="text" pInputText></p>
+                <p><b>age:</b><input type="text" pInputText [(ngModel)]="age"></p>
+                <p><b>gendre:</b><input type="text" pInputText [(ngModel)]="selectedGendre.value"></p>
+                <p></p>
+            </div>
+		</div>
+
+		<div class="card">
+			<h5>historique medical</h5>
+			<p-listbox [options]="cities" [(ngModel)]="selectedList" [filter]="true"></p-listbox>
+		</div>
+
+		<div class="card">
+			<h5>allirgique</h5>
+			<p-toggleButton [(ngModel)]="valToggle" onLabel="Yes" offLabel="No" [style]="{'width': '10em'}"></p-toggleButton>
+
+            <h5>selectez ton allirgique</h5>
+            <p-multiSelect [options]="countries" [(ngModel)]="selectedMulti" placeholder="Select a Country" optionLabel="name" class="multiselect-custom" display="chip">
+                <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center">
+                        <img src="assets/demo/images/flag/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()" style="width:21px"/>
+                        <span class="ml-2">{{country.name}}</span>
+                    </div>
+                </ng-template>
+            </p-multiSelect>
+			</div>
+	</div>
+</div>

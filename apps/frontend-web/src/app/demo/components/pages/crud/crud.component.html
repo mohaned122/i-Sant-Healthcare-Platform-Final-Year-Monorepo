@@ -1,0 +1,129 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-table >
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Gestion des Patients</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th >Code </th>
+                        <th >Nom & prenom</th>
+                        <th >Date de Naissance</th>
+                        <th >Telephone </th>
+                        <th >Sexe </th>
+                        <th >Addresse </th>
+                        <th> Action</th>
+                    </tr>
+                    <tr *ngFor="let item of patientList">
+                        <td>{{ item.id }}</td>
+                        <td>{{item.nom}} {{item.prenom}}</td>
+                        <td>{{ item.dateNaissance | date }}</td>
+                        <td>{{item.tel}}</td>
+                        <td>{{ item.sexe }}</td>
+                        <td>{{item.adresse}}</td>
+                        <td>
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-send" class="p-button-rounded p-button-primary" (click)="showDialog(item.id,item.nom,item.prenom)"></button>
+                            </div>
+                        </td>
+                        <hr style="height: 25px">
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <p-dialog [(visible)]="productDialog" [style]="{width: '450px'}" header="Detail Patient" [modal]="true" class="p-fluid">
+            <ng-template pTemplate="content">
+                <img [src]="'assets/demo/images/product/' + product.image" [alt]="product.image" width="150" class="mt-0 mx-auto mb-5 block shadow-2" *ngIf="product.image">
+                <div class="formgrid grid">
+                    <div class="field col">
+                        <label for="nom">nom</label>
+                        <input type="text" pInputText [(ngModel)]="product.nom" id="nom"/>
+                    </div>
+                    <div class="field col">
+                        <label>prenom</label>
+                        <input type="text" pInputText [(ngModel)]="product.prenom"  />
+                    </div>
+                </div>
+                <div class="formgrid grid">
+                    <div class="field col">
+                        <label for="nom">email</label>
+                        <input id="email" type="text" pInputText [(ngModel)]="product.email" />
+                    </div>
+                    <div class="field col">
+                        <label for="tel">telephone</label>
+                        <p-inputNumber id="tel" [(ngModel)]="product.tel"></p-inputNumber>
+                    </div>
+                </div>
+                <div class="formgrid grid">
+                    <div class="field col">
+                        <label for="dns">date de naissance</label>
+                        <p-calendar [(ngModel)]="product.dateNaissance" id="dns"></p-calendar>
+                    </div>
+                    <div class="field col">
+                        <label for="cin">CIN</label>
+                        <p-inputNumber id="cin" [(ngModel)]="product.cin"></p-inputNumber>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="mb-3">gendre</label>
+                    <div class="formgrid grid">
+                        <div class="field-radiobutton col-6">
+                            <p-radioButton id="HOMME" name="genre" value="HOMME" [(ngModel)]="product.genre"></p-radioButton>
+                            <label for="HOMME">Homme</label>
+                        </div>
+                        <div class="field-radiobutton col-6">
+                            <p-radioButton id="FEMME" name="genre" value="FEMME" [(ngModel)]="product.genre"></p-radioButton>
+                            <label for="FEMME">Femme</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formgrid grid">
+                    <div class="field col">
+                        <label for="Poids">Poids</label>
+                        <p-inputNumber id="Poids" [(ngModel)]="product.price" mode="currency" currency="USD" locale="en-US"></p-inputNumber>
+                    </div>
+                    <div class="field col">
+                        <label for="taille">taille</label>
+                        <p-inputNumber id="taille" [(ngModel)]="product.quantity"></p-inputNumber>
+                    </div>
+                </div>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+                <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text" (click)="saveProduct()"></button>
+            </ng-template>
+        </p-dialog>
+
+        <p-dialog [(visible)]="deleteProductDialog" header="Confirm" [modal]="true" [style]="{width:'450px'}">
+            <div class="flex align-items-center justify-content-center">
+                <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+                <span *ngIf="product">Are you sure you want to delete <b>{{product.name}}</b>?</span>
+            </div>
+            <ng-template pTemplate="footer">
+                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="No" (click)="deleteProductDialog = false"></button>
+                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Yes" (click)="confirmDelete()"></button>
+            </ng-template>
+        </p-dialog>
+
+    </div>
+</div>
+<p-dialog header="Header" [(visible)]="visible" [modal]="true" [style]="{ width: '20rem' }">
+    <ng-template pTemplate="header">
+        <div class="inline-flex align-items-center justify-content-center gap-2">
+            <p-avatar image="https://primefaces.org/cdn/primeng/images/avatar/amyelsner.png" shape="circle" />
+            <span class="font-bold white-space-nowrap">{{doctor.prenom}} {{doctor.nom}}</span>
+        </div>
+    </ng-template>
+    <p>à {{ sender }}</p>
+    <textarea rows="5" cols="35" pInputTextarea [autoResize]="true" name="msg" [(ngModel)]="msg"></textarea>
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="visible = false" label="annuller" pAutoFocus [autofocus]="true" severity="danger"></p-button>
+        <p-button icon="pi pi-check" (click)="send()" label="envoyer" pAutoFocus [autofocus]="true" severity="success"></p-button>
+    </ng-template>
+</p-dialog>
